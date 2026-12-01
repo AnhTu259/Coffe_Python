@@ -1,0 +1,15 @@
+Xin chào {{ order.customer_name }},
+
+Đơn hàng #{{ order.code }} đã được ghi nhận.
+{% for item in order.items %}
+- {{ item.product_name }} x {{ item.quantity }}: {{ item.subtotal|vnd }}
+{%- endfor %}
+
+Tổng cộng: {{ order.total|vnd }}
+Giao tới: {{ order.address }} - {{ order.phone }}
+Thanh toán: {{ order.payment_label }}
+{% if order.payment_method == 'bank' %}Nội dung chuyển khoản: {{ order.code }}{% endif %}
+
+Xem đơn hàng: {{ frontend_url }}/orders/{{ order.code }}
+
+DazzyCoffee

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Hồ sơ · DazzyCoffee{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="profile-page">
+  <div class="profile-card">
+    <div class="profile-header">
+      <img src="{{ url_for('static', filename='imge/avatar.png') }}" alt="avatar" class="profile-avatar">
+      <div>
+        <h2>{{ current_user.full_name or current_user.username }}</h2>
+        <p>{{ current_user.email }}</p>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h3>Thông tin tài khoản</h3>
+      <div class="profile-row"><span>Tên đăng nhập</span><strong>{{ current_user.username }}</strong></div>
+      <div class="profile-row"><span>Email</span><strong>{{ current_user.email }}
+        {% if current_user.confirmed %}<span style="color:#3dd598">✓</span>{% else %}<a href="{{ url_for('auth.resend_confirmation') }}" style="color:#D4AF37;font-size:13px">(gửi lại email xác nhận)</a>{% endif %}</strong></div>
+      <div class="profile-row"><span>Trạng thái</span><strong>{{ 'Quản trị viên' if current_user.is_admin else 'Khách hàng' }}</strong></div>
+      <div class="profile-row"><span>Thành viên từ</span><strong>{{ current_user.created_at|dt('%d/%m/%Y') }}</strong></div>
+    </div>
+    <div class="profile-section">
+      <h3>Cập nhật thông tin</h3>
+      <form method="post" class="profile-form" novalidate>
+        {{ form.hidden_tag() }}
+        {% for field in [form.full_name, form.phone, form.address] %}
+        <div class="form-row">
+          {{ field.label }}{{ field() }}
+          {% for e in field.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+        </div>
+        {% endfor %}
+        <div class="profile-actions">
+          <button class="profile-btn" type="submit">Lưu thay đổi</button>
+          <a class="profile-btn secondary" href="{{ url_for('main.my_orders') }}">Đơn hàng của tôi</a>
+          <a class="profile-btn secondary" href="{{ url_for('auth.change_password') }}">Đổi mật khẩu</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

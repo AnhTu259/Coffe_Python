@@ -1,0 +1,7 @@
+<form class="search-inline" action="{{ url_for('main.products') }}" method="get" role="search">
+  <i class="fas fa-search search-icon" aria-hidden="true"></i>
+  <input type="text" name="q" class="search-input" placeholder="Tìm kiếm sản phẩm..." value="{{ request.args.get('q', '') if request.endpoint == 'main.products' else '' }}">
+  {% if request.endpoint == 'main.products' and request.args.get('q') %}
+    <a class="search-clear-btn" href="{{ url_for('main.products') }}" aria-label="Xóa tìm kiếm" style="text-decoration:none">✕</a>
+  {% endif %}
+</form>

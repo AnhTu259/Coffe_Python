@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% from "_macros.html" import pager, delete_button %}
+{% block title %}Đơn hàng · DazzyCoffee Admin{% endblock %}
+{% block panel %}
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Đơn hàng</h2>
+      <p>Theo dõi trạng thái và cập nhật tiến trình giao hàng (khách nhận email khi đổi trạng thái).</p>
+    </div>
+    <a class="btn ghost" href="{{ request.full_path }}">Làm mới</a>
+  </div>
+  <div class="panel-body">
+    <form class="toolbar" method="get">
+      <input type="search" name="q" value="{{ q }}" placeholder="Mã đơn, tên, SĐT, email…">
+      <select name="status">
+        <option value="">Tất cả trạng thái</option>
+        {% for key, label in statuses.items() %}<option value="{{ key }}" {{ 'selected' if status == key }}>{{ label }}</option>{% endfor %}
+      </select>
+      <button class="btn primary small" type="submit">Lọc</button>
+      {% if q or status %}<a class="btn ghost small" href="{{ url_for('admin.orders') }}">Xóa lọc</a>{% endif %}
+    </form>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Mã</th><th>Khách hàng</th><th>Tổng tiền</th><th>Sản phẩm</th><th>Thanh toán</th><th>Trạng thái</th><th>Thời gian</th><th></th></tr></thead>
+        <tbody>
+        {% for o in orders %}
+          <tr>
+            <td><strong>#{{ o.code }}</strong></td>
+            <td><strong>{{ o.customer_name }}</strong><span class="muted">{{ o.email }}</span><span class="muted">{{ o.phone }}</span></td>
+            <td>{{ o.total|vnd }}</td>
+            <td><ul class="item-list">{% for it in o['items'] %}<li>{{ it.product_name }} × {{ it.quantity }}</li>{% endfor %}</ul></td>
+            <td>{{ o.payment_label }}<br>
+              {% if o.is_paid %}<span class="badge success">Đã thanh toán</span>{% else %}<span class="badge warning">Chưa thanh toán</span>{% endif %}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.order_status', id=o.id) }}" class="status-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <select name="status" onchange="this.form.submit()">
+                  {% for key, label in statuses.items() %}<option value="{{ key }}" {{ 'selected' if o.status == key }}>{{ label }}</option>{% endfor %}
+                </select>
+                <label><input type="checkbox" name="is_paid" value="y" {{ 'checked' if o.is_paid }} onchange="this.form.submit()"> Đã trả</label>
+              </form>
+            </td>
+            <td>{{ o.created_at|dt }}</td>
+            <td>{{ delete_button(url_for('admin.order_delete', id=o.id), 'Xóa đơn hàng #' ~ o.code ~ '?') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8" class="muted">Chưa có đơn hàng phù hợp.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager(pagination, 'đơn hàng') }}
+  </div>
+</div>
+{% endblock %}

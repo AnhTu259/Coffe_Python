@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import float_field %}
+{% block title %}Đăng nhập · DazzyCoffee{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth-page-container">
+  <div class="auth-card">
+    <h2>Đăng nhập</h2>
+    {% if error %}<div class="error-message">{{ error }}</div>{% endif %}
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ float_field(form.username) }}
+      {{ float_field(form.password) }}
+      <div class="auth-extra">
+        <label>{{ form.remember_me() }} Ghi nhớ đăng nhập</label>
+        <a href="{{ url_for('auth.reset_request') }}">Quên mật khẩu?</a>
+      </div>
+      <button type="submit" class="auth-button">Đăng nhập</button>
+    </form>
+    <div class="auth-links">Chưa có tài khoản? <a href="{{ url_for('auth.register') }}">Đăng ký</a></div>
+  </div>
+</div>
+{% endblock %}

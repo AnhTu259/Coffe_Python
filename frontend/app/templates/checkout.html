@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Thanh toán · DazzyCoffee{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="checkout-page">
+{% if not lines %}
+  <div class="checkout-empty">
+    <h2>Giỏ hàng trống</h2>
+    <p>Vui lòng thêm sản phẩm vào giỏ hàng trước khi thanh toán</p>
+    <a href="{{ url_for('main.index') }}#menu" class="back-to-shop-btn" style="display:inline-block;text-decoration:none">← Quay lại mua sắm</a>
+  </div>
+{% else %}
+  <div class="checkout-container">
+    <h1 class="checkout-title">THANH TOÁN</h1>
+    <div class="checkout-content">
+      <div class="checkout-form-section">
+        <h2>Thông tin giao hàng</h2>
+        <form method="post" class="checkout-form" novalidate>
+          {{ form.hidden_tag() }}
+          {% for field in [form.customer_name, form.customer_email, form.customer_phone] %}
+          <div class="form-group">
+            {{ field(placeholder=field.label.text, class_='error' if field.errors else '') }}
+            {% for e in field.errors %}<span class="error-message">{{ e }}</span>{% endfor %}
+          </div>
+          {% endfor %}
+          <div class="form-group">
+            {{ form.address(rows=3, placeholder=form.address.label.text, class_='error' if form.address.errors else '') }}
+            {% for e in form.address.errors %}<span class="error-message">{{ e }}</span>{% endfor %}
+          </div>
+          <div class="form-group">
+            {{ form.notes(rows=3, placeholder=form.notes.label.text) }}
+          </div>
+          <div class="form-group">
+            <label>Phương thức thanh toán *</label>
+            <div class="payment-methods">
+              {% for option in form.payment_method %}
+              <label class="payment-option">{{ option() }} <span>{{ option.label.text }}</span></label>
+              {% endfor %}
+            </div>
+            {% for e in form.payment_method.errors %}<span class="error-message">{{ e }}</span>{% endfor %}
+          </div>
+          <button type="submit" class="submit-order-btn">ĐẶT HÀNG</button>
+        </form>
+      </div>
+      <div class="checkout-summary">
+        <h2>Đơn hàng của bạn</h2>
+        <div class="order-items">
+          {% for line in lines %}
+          <div class="order-item">
+            <div class="order-item-info"><h4>{{ line.product.name }}</h4><p>Số lượng: {{ line.quantity }}</p></div>
+            <div class="order-item-price">{{ line.subtotal|vnd }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="order-total">
+          <div class="total-row"><span>Tạm tính:</span><span>{{ total|vnd }}</span></div>
+          <div class="total-row"><span>Phí vận chuyển:</span><span>Miễn phí</span></div>
+          <div class="total-row final"><span>Tổng cộng:</span><span>{{ total|vnd }}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+</div>
+{% endblock %}

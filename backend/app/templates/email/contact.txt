@@ -1,0 +1,7 @@
+Tin nhắn mới từ form Liên hệ trên website DazzyCoffee
+
+Tên: {{ data.name }}
+Email: {{ data.email }}
+Số điện thoại: {{ data.phone }}
+
+{{ data.message }}

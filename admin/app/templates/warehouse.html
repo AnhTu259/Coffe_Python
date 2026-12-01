@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% from "_macros.html" import pager %}
+{% block title %}Kho hàng · DazzyCoffee Admin{% endblock %}
+{% block panel %}
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Kho hàng</h2>
+      <p>Nhập/xuất và xem lịch sử luân chuyển nguyên liệu.</p>
+    </div>
+    <a class="btn ghost" href="{{ url_for('admin.warehouse') }}">Làm mới</a>
+  </div>
+  <div class="panel-body">
+    <form class="form-inline" method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ form.product_id(style="min-width:190px") }}
+      {{ form.quantity(min=1, placeholder="Số lượng") }}
+      {{ form.type() }}
+      {{ form.note(placeholder="Ghi chú") }}
+      <button class="btn primary" type="submit">Thực hiện</button>
+    </form>
+    {% for f in [form.product_id, form.quantity, form.note] %}{% for e in f.errors %}<div class="alert error">{{ f.label.text }}: {{ e }}</div>{% endfor %}{% endfor %}
+
+    <div class="warehouse-grid" style="margin-top:20px">
+      <div class="table-wrapper">
+        <h3>Tồn kho hiện tại</h3>
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>Sản phẩm</th><th>Tồn</th></tr></thead>
+          <tbody>
+          {% for p in stock %}
+            <tr><td>{{ p.id }}</td><td>{{ p.name }}</td>
+              <td>{% if p.stock <= 10 %}<span class="badge warning">{{ p.stock }}</span>{% else %}{{ p.stock }}{% endif %}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrapper">
+        <h3>Lịch sử gần đây</h3>
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>Sản phẩm</th><th>Loại</th><th>SL</th><th>Ghi chú</th><th>Thời gian</th></tr></thead>
+          <tbody>
+          {% for m in movements %}
+            <tr>
+              <td>{{ m.id }}</td>
+              <td>{{ m.product_name or m.product_id }}</td>
+              <td><span class="badge {{ 'success' if m.type in ('import', 'cancel') else 'warning' }}">{{ m.type_label }}</span></td>
+              <td>{{ '+' if m.type in ('import', 'cancel') else '−' }}{{ m.quantity }}</td>
+              <td>{{ m.note or '-' }}</td>
+              <td>{{ m.created_at|dt }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="muted">Chưa có lịch sử.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {{ pager(pagination, 'phiếu') }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

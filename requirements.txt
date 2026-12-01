@@ -1,0 +1,4 @@
+# Cài 1 lần cho cả 3 phần:  pip install -r requirements.txt
+-r backend/requirements.txt
+-r frontend/requirements.txt
+-r admin/requirements.txt

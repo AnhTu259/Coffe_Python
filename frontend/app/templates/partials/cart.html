@@ -1,0 +1,47 @@
+<div class="cart-overlay" id="cart-overlay" {% if request.args.get('cart') != 'open' %}hidden{% endif %}>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Giỏ hàng của bạn</h2>
+      <button class="close-btn" type="button" id="cart-close">✕</button>
+    </div>
+    <div class="cart-items">
+      {% if not cart_lines %}
+        <div class="empty-cart"><p>Giỏ hàng của bạn đang trống.</p></div>
+      {% else %}
+        {% for line in cart_lines %}
+        {% set p = line.product %}
+        <div class="cart-item">
+          <img src="{{ p.image_url }}" alt="{{ p.name }}">
+          <div class="cart-item-info">
+            <h4>{{ p.name }}</h4>
+            <p class="cart-item-price">{{ p.price|vnd }}</p>
+          </div>
+          <div class="cart-item-actions">
+            <form method="post" action="{{ url_for('main.cart_update', id=p.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="quantity" value="{{ line.quantity - 1 }}">
+              <button class="quantity-btn" type="submit">-</button>
+            </form>
+            <span class="quantity">{{ line.quantity }}</span>
+            <form method="post" action="{{ url_for('main.cart_update', id=p.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="quantity" value="{{ line.quantity + 1 }}">
+              <button class="quantity-btn" type="submit">+</button>
+            </form>
+            <form method="post" action="{{ url_for('main.cart_remove', id=p.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="remove-btn" type="submit"><i class="fas fa-trash-alt"></i></button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    {% if cart_lines %}
+    <div class="cart-footer">
+      <div class="cart-total"><span>Tổng cộng:</span><span>{{ cart_total|vnd }}</span></div>
+      <a class="checkout-btn" href="{{ url_for('main.checkout') }}" style="display:block;text-align:center;text-decoration:none">Thanh toán</a>
+    </div>
+    {% endif %}
+  </div>
+</div>

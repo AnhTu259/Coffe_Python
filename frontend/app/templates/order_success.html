@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Đơn hàng #{{ order.code }} · DazzyCoffee{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="order-success-page">
+  <div class="order-success-container">
+    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+    <h1 class="success-title">Đặt hàng thành công!</h1>
+    <p class="success-subtitle">Cảm ơn bạn đã mua hàng. Mã đơn: <strong style="color:#D4AF37">#{{ order.code }}</strong> · Trạng thái: <span class="status-pill {{ order.status }}">{{ order.status_label }}</span></p>
+    <div class="order-details-summary">
+      <h2>Chi tiết đơn hàng</h2>
+      <div class="customer-info">
+        <h3>Thông tin khách hàng</h3>
+        <p><strong>Họ tên:</strong> {{ order.customer_name }}</p>
+        <p><strong>Email:</strong> {{ order.email }}</p>
+        <p><strong>Số điện thoại:</strong> {{ order.phone }}</p>
+        <p><strong>Địa chỉ:</strong> {{ order.address }}</p>
+        <p><strong>Thanh toán:</strong> {{ order.payment_label }}{% if order.is_paid %} · <span style="color:#3dd598">Đã thanh toán</span>{% endif %}</p>
+      </div>
+      <div class="ordered-items">
+        <h3>Sản phẩm đã đặt</h3>
+        {% for item in order['items'] %}
+        <div class="ordered-item"><span>{{ item.product_name }} (x{{ item.quantity }})</span><span>{{ item.subtotal|vnd }}</span></div>
+        {% endfor %}
+      </div>
+      <div class="total-summary"><h3>Tổng cộng</h3><p>{{ order.total|vnd }}</p></div>
+      {% if order.qr_url and not order.is_paid and order.status != 'cancelled' %}
+      <div class="qr-box">
+        <h3>Quét mã để chuyển khoản</h3>
+        <p style="color:#bbb">Nội dung chuyển khoản: <strong style="color:#D4AF37">{{ order.code }}</strong></p>
+        <img src="{{ order.qr_url }}" alt="Mã QR VietQR">
+      </div>
+      {% endif %}
+    </div>
+    <a href="{{ url_for('main.index') }}" class="back-home-btn" style="display:inline-block;text-decoration:none">Quay về trang chủ</a>
+    <a href="{{ url_for('main.my_orders') }}" class="back-home-btn" style="display:inline-block;text-decoration:none;margin-left:10px">Đơn hàng của tôi</a>
+  </div>
+</div>
+{% endblock %}

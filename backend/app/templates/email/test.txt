@@ -1,0 +1,1 @@
+Đây là email thử nghiệm từ Flask-Mail. Nếu bạn nhận được email này, cấu hình gửi mail đã hoạt động!

@@ -1,0 +1,71 @@
+{# ===== Thẻ sản phẩm (chuyển từ ProductCard.js) ===== #}
+{% macro product_card(product, rating=4.5) %}
+{% set out = product.stock == 0 %}
+<div class="product-card {{ 'out-of-stock' if out }}">
+  <div class="product-image">
+    <img src="{{ product.image_url or url_for('static', filename='imge/Logo.jpg') }}" alt="{{ product.name }}">
+    <div class="product-actions">
+      <a class="action-icon" title="Xem nhanh" href="{{ url_for('main.product_detail', id=product.id) }}"><i class="fas fa-eye"></i></a>
+      <div class="action-icon" title="Thêm vào yêu thích"><i class="fas fa-heart"></i></div>
+    </div>
+    {% if out %}<div class="out-of-stock-badge">Hết hàng</div>{% endif %}
+  </div>
+  <div class="product-info">
+    <h3 class="product-name"><a href="{{ url_for('main.product_detail', id=product.id) }}" style="color:inherit;text-decoration:none">{{ product.name }}</a></h3>
+    <div class="product-rating">
+      {% for i in range(1, 6) %}
+        {% if i <= rating %}<i class="fas fa-star"></i>{% elif i - 0.5 <= rating %}<i class="fas fa-star-half-alt"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+      {% endfor %}
+    </div>
+    <div class="product-price-container"><p class="product-price">{{ product.price|vnd }}</p></div>
+    <form method="post" action="{{ url_for('main.cart_add', id=product.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="add-to-cart-btn" type="submit" {{ 'disabled' if out }}>{{ 'Hết hàng' if out else 'Thêm vào giỏ hàng' }}</button>
+    </form>
+  </div>
+</div>
+{% endmacro %}
+
+{# ===== Danh sách sản phẩm dạng slider 4 sản phẩm/trang (chuyển từ ProductList.js) ===== #}
+{% macro product_slider(products) %}
+<div class="product-list" data-slider>
+  {% if products|length > 4 %}
+  <div class="product-slider-nav">
+    <button type="button" data-prev aria-label="Trước"><i class="fas fa-chevron-left"></i></button>
+    <button type="button" data-next aria-label="Sau"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  {% endif %}
+  {% for chunk in products|batch(4) %}
+  <div class="products-grid" data-slide {% if not loop.first %}hidden{% endif %}>
+    {% for p in chunk %}{{ product_card(p) }}{% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# ===== Phân trang ===== #}
+{% macro pagination_widget(pagination) %}
+{% if pagination.pages > 1 %}
+{% set args = request.args.to_dict() %}{% set _ = args.pop('page', None) %}{% set _ = args.pop('cart', None) %}
+<nav class="dz-pagination">
+  {% if pagination.has_prev %}<a href="{{ url_for(request.endpoint, page=pagination.prev_num, **args) }}">&laquo;</a>{% else %}<span class="disabled">&laquo;</span>{% endif %}
+  {% for p in pagination.iter_pages() %}
+    {% if p %}
+      {% if p == pagination.page %}<span class="active">{{ p }}</span>{% else %}<a href="{{ url_for(request.endpoint, page=p, **args) }}">{{ p }}</a>{% endif %}
+    {% else %}<span class="disabled">…</span>{% endif %}
+  {% endfor %}
+  {% if pagination.has_next %}<a href="{{ url_for(request.endpoint, page=pagination.next_num, **args) }}">&raquo;</a>{% else %}<span class="disabled">&raquo;</span>{% endif %}
+</nav>
+<p class="dz-page-info">Trang {{ pagination.page }}/{{ pagination.pages }} · {{ pagination.total }} sản phẩm</p>
+{% endif %}
+{% endmacro %}
+
+{# ===== Ô nhập kiểu "nhãn nổi" của AuthForm.css ===== #}
+{% macro float_field(field, type=None, toggle=False) %}
+<div class="form-group {{ 'password-field' if toggle }}">
+  {{ field(placeholder=" ", id=field.id, type=type) if type else field(placeholder=" ", id=field.id) }}
+  <label for="{{ field.id }}">{{ field.label.text }}</label>
+  {% if toggle %}<span class="toggle-icon" data-toggle-password="{{ field.id }}" title="Hiện/ẩn mật khẩu">👀</span>{% endif %}
+  {% for e in field.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+</div>
+{% endmacro %}

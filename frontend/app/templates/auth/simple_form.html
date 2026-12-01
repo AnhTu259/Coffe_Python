@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import float_field %}
+{% block title %}{{ title }} · DazzyCoffee{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth-page-container">
+  <div class="auth-card">
+    <h2>{{ title }}</h2>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {% for field in form if field.type not in ('CSRFTokenField', 'SubmitField', 'HiddenField') %}
+        {{ float_field(field, toggle=field.type == 'PasswordField') }}
+      {% endfor %}
+      <button type="submit" class="auth-button">{{ form.submit.label.text }}</button>
+    </form>
+    <div class="auth-links"><a href="{{ url_for('auth.login') if not current_user.is_authenticated else url_for('main.profile') }}">← Quay lại</a></div>
+  </div>
+</div>
+{% endblock %}

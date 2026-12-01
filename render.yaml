@@ -1,48 +1,71 @@
+# Render Blueprint – 3 dịch vụ Flask (tên mới, không đụng tới bản React đang chạy)
 services:
-  # ---------- BACKEND (FastAPI) ----------
+  # ---------- BACKEND REST API (Flask + SQLAlchemy + Mail) ----------
   - type: web
-    name: dazzycoffee-api
+    name: dazzycoffee-flask-api
     runtime: python
     plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    startCommand: gunicorn --timeout 120 run:app
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
-      - key: CORS_ORIGINS
-        value: https://dazzycoffee-web.onrender.com,https://dazzycoffee-admin.onrender.com
-      - key: ADMIN_USERNAME
-        value: admin
+      - key: FLASK_CONFIG
+        value: production
+      - key: DB_ENGINE
+        value: sqlite        # Render free không có MySQL; dữ liệu mẫu tự tạo lại khi khởi động
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_KEYS
+        value: dazzy-frontend-key,dazzy-admin-key
+      - key: FRONTEND_URL
+        value: https://dazzycoffee-flask-web.onrender.com
       - key: ADMIN_PASSWORD
-        sync: false   # Render sẽ hỏi bạn nhập mật khẩu admin khi tạo Blueprint
+        value: admin123
 
-  # ---------- WEB KHÁCH HÀNG (React) ----------
+  # ---------- WEB KHÁCH HÀNG (Flask + Jinja2 + Flask-WTF) ----------
   - type: web
-    name: dazzycoffee-web
-    runtime: static
+    name: dazzycoffee-flask-web
+    runtime: python
+    plan: free
     rootDir: frontend
-    buildCommand: npm install && CI=false npm run build
-    staticPublishPath: build
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --timeout 120 run:app
     envVars:
-      - key: REACT_APP_API_URL
-        value: https://dazzycoffee-api.onrender.com
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_CONFIG
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_KEY
+        value: dazzy-frontend-key
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: dazzycoffee-flask-api
+          property: host
 
-  # ---------- TRANG ADMIN (React) ----------
+  # ---------- TRANG QUẢN TRỊ (Flask + Jinja2 + Flask-WTF) ----------
   - type: web
-    name: dazzycoffee-admin
-    runtime: static
+    name: dazzycoffee-flask-admin
+    runtime: python
+    plan: free
     rootDir: admin
-    buildCommand: npm install && CI=false npm run build
-    staticPublishPath: build
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --timeout 120 run:app
     envVars:
-      - key: REACT_APP_ADMIN_API
-        value: https://dazzycoffee-api.onrender.com
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_CONFIG
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_KEY
+        value: dazzy-admin-key
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: dazzycoffee-flask-api
+          property: host

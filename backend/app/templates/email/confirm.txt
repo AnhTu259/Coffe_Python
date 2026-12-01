@@ -1,0 +1,9 @@
+Xin chào {{ user.full_name or user.username }},
+
+Cảm ơn bạn đã đăng ký tài khoản DazzyCoffee. Mở link sau để xác nhận email:
+
+{{ frontend_url }}/auth/confirm/{{ token }}
+
+Link có hiệu lực trong 24 giờ.
+
+DazzyCoffee

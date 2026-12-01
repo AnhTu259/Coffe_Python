@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import pagination_widget %}
+{% block title %}Đơn hàng của tôi · DazzyCoffee{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="profile-page">
+  <div class="profile-card" style="max-width:900px;width:100%">
+    <h2>Đơn hàng của tôi</h2>
+    {% if orders %}
+    <table class="dz-table">
+      <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+      <tbody>
+      {% for o in orders %}
+        <tr>
+          <td><a href="{{ url_for('main.order_success', code=o.code) }}">#{{ o.code }}</a></td>
+          <td>{{ o.created_at|dt('%d/%m/%Y') }}</td>
+          <td>{{ o['items']|length }}</td>
+          <td>{{ o.total|vnd }}</td>
+          <td><span class="status-pill {{ o.status }}">{{ o.status_label }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {{ pagination_widget(pagination) }}
+    {% else %}
+      <p style="margin:20px 0">Bạn chưa có đơn hàng nào.</p>
+      <a class="profile-btn" href="{{ url_for('main.index') }}#menu" style="text-decoration:none;display:inline-block">Mua sắm ngay</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

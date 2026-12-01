@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% from "_macros.html" import pager %}
+{% block title %}Người dùng · DazzyCoffee Admin{% endblock %}
+{% block panel %}
+<div class="panel">
+  <div class="panel-header">
+    <div><h2>Người dùng</h2><p>Danh sách tài khoản, cấp/gỡ quyền quản trị.</p></div>
+  </div>
+  <div class="panel-body">
+    <form class="toolbar" method="get">
+      <input type="search" name="q" value="{{ q }}" placeholder="Tên đăng nhập, email, họ tên…">
+      <button class="btn primary small" type="submit">Tìm kiếm</button>
+      {% if q %}<a class="btn ghost small" href="{{ url_for('admin.users') }}">Xóa lọc</a>{% endif %}
+    </form>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Tài khoản</th><th>Họ tên</th><th>Email</th><th>Xác nhận</th><th>Vai trò</th><th>Ngày tạo</th><th></th></tr></thead>
+        <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.full_name or '-' }}</td><td>{{ u.email }}</td>
+            <td>{% if u.confirmed %}<span class="badge success">Đã xác nhận</span>{% else %}<span class="badge warning">Chưa</span>{% endif %}</td>
+            <td>{% if u.is_admin %}<span class="badge info">Admin</span>{% else %}Khách hàng{% endif %}</td>
+            <td>{{ u.created_at|dt('%d/%m/%Y') }}</td>
+            <td>
+              {% if admin_user and u.id != admin_user.id %}
+              <form method="post" action="{{ url_for('admin.user_toggle', id=u.id) }}" class="inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn ghost small" type="submit">{{ 'Gỡ quyền admin' if u.is_admin else 'Cấp quyền admin' }}</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8" class="muted">Không tìm thấy người dùng.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager(pagination, 'người dùng') }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+/* ====== Bổ sung cho bản Flask (giữ phong cách bản React cũ) ====== */
+
+/* Hiệu ứng khối cầu vàng thay cho Three.js ở Hero */
+.hero-right { display: flex; align-items: center; justify-content: center; }
+.hero-blob {
+  width: 78%; aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 30% 30%, #f6e27a 0%, #D4AF37 45%, #8a6a12 100%);
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  box-shadow: 0 0 80px rgba(212, 175, 55, 0.35), inset -30px -30px 60px rgba(0, 0, 0, 0.35);
+  animation: blob-morph 8s ease-in-out infinite, blob-spin 20s linear infinite;
+}
+@keyframes blob-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  33% { border-radius: 63% 37% 46% 54% / 55% 62% 38% 45%; }
+  66% { border-radius: 38% 62% 35% 65% / 62% 39% 61% 38%; }
+}
+@keyframes blob-spin { to { transform: rotate(360deg); } }
+
+/* Thông báo (flash) */
+.flash-stack { position: fixed; top: 96px; right: 24px; z-index: 3000; display: flex; flex-direction: column; gap: 10px; max-width: 380px; }
+.flash { padding: 14px 18px; border-radius: 10px; background: #2a2a2a; border-left: 4px solid #D4AF37; color: #fff;
+         box-shadow: 0 10px 30px rgba(0,0,0,.4); display: flex; justify-content: space-between; gap: 12px; animation: flash-in .3s ease; }
+.flash.success { border-left-color: #3dd598; }
+.flash.danger { border-left-color: #ff6b6b; }
+.flash.warning { border-left-color: #f7b32b; }
+.flash button { background: none; border: none; color: #aaa; cursor: pointer; font-size: 16px; }
+@keyframes flash-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+
+/* Phân trang */
+.dz-pagination { display: flex; justify-content: center; gap: 8px; margin: 40px 0 10px; flex-wrap: wrap; }
+.dz-pagination a, .dz-pagination span {
+  min-width: 42px; height: 42px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; background: #2a2a2a; border: 1px solid #3a3a3a; color: #fff; text-decoration: none; font-weight: 600;
+}
+.dz-pagination a:hover { border-color: #D4AF37; color: #D4AF37; }
+.dz-pagination .active { background: #D4AF37; color: #1a1a1a; border-color: #D4AF37; }
+.dz-pagination .disabled { opacity: .4; }
+.dz-page-info { text-align: center; color: #888; font-size: 14px; }
+
+/* Lỗi dưới từng ô của form Flask-WTF */
+.field-error { display: block; color: #ff6b6b; font-size: 13px; margin-top: 6px; text-align: left; }
+.auth-card .form-group { margin-bottom: 26px; }
+.auth-extra { display: flex; justify-content: space-between; align-items: center; margin: -8px 0 18px; font-size: 14px; color: #bbb; }
+.auth-extra a { color: #D4AF37; text-decoration: none; }
+.auth-extra label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+/* Giỏ hàng: form số lượng */
+.cart-item-actions form { display: inline; margin: 0; }
+.cart-overlay[hidden] { display: none !important; }
+
+/* Ô tìm kiếm dạng form */
+form.search-inline { margin: 0; }
+
+/* Trang đơn hàng của tôi / hồ sơ */
+.dz-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.dz-table th, .dz-table td { padding: 12px 10px; border-bottom: 1px solid #333; text-align: left; font-size: 15px; }
+.dz-table th { color: #D4AF37; font-weight: 600; }
+.dz-table a { color: #D4AF37; }
+.status-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; background: #3a3a3a; }
+.status-pill.pending { background: rgba(247,179,43,.2); color: #f7b32b; }
+.status-pill.confirmed, .status-pill.shipping { background: rgba(77,163,255,.2); color: #7fbaff; }
+.status-pill.completed { background: rgba(61,213,152,.2); color: #3dd598; }
+.status-pill.cancelled { background: rgba(255,107,107,.2); color: #ff6b6b; }
+.profile-form .form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; text-align: left; }
+.profile-form label { color: #bbb; font-size: 14px; }
+.profile-form input { background: #1f1f1f; border: 1px solid #3a3a3a; border-radius: 8px; padding: 12px; color: #fff; font-size: 15px; }
+.profile-form input:focus { outline: none; border-color: #D4AF37; }
+.profile-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.profile-actions a, .profile-actions button { text-decoration: none; text-align: center; }
+.qr-box { text-align: center; margin: 20px 0; }
+.qr-box img { max-width: 260px; background: #fff; padding: 10px; border-radius: 12px; }
+.price-usd { color: #999; font-size: 13px; margin-top: -6px; }
+.contact-form .field-error { margin: -10px 0 12px 4px; }
+
+/* Ô tìm kiếm: desktop ở header, mobile trong menu (bản React render có điều kiện) */
+.nav-mobile-search { display: none; }
+@media (max-width: 968px) {
+  .desktop-search { display: none; }
+  .nav-mobile-search { display: block; }
+}
+.profile-menu[hidden] { display: none !important; }
+
+/* Màn hình laptop 969–1500px: thu gọn khoảng cách để header không tràn ngang */
+@media (min-width: 969px) and (max-width: 1500px) {
+  .header-container { padding: 0 24px; gap: 18px; }
+  .nav { gap: 18px; }
+  .header-actions { gap: 12px; }
+  .desktop-search .search-inline { min-width: 170px; max-width: 220px; }
+  .auth-buttons { gap: 10px; display: flex; }
+}
+html, body { overflow-x: hidden; }

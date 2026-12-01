@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập Admin · DazzyCoffee{% endblock %}
+{% block body %}
+<div class="auth-screen">
+  <form class="auth-card" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div>
+      <p class="auth-kicker">DazzyCoffee</p>
+      <h2>Đăng nhập Admin</h2>
+    </div>
+    {% include "_flash.html" %}
+    {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+    <label class="field">
+      <span>Tài khoản</span>
+      {{ form.username(placeholder="admin", autofocus=true) }}
+      {% for e in form.username.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+    </label>
+    <label class="field">
+      <span>Mật khẩu</span>
+      {{ form.password(placeholder="••••••") }}
+      {% for e in form.password.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+    </label>
+    <button type="submit" class="btn primary">Đăng nhập</button>
+  </form>
+</div>
+{% endblock %}

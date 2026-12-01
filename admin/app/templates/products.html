@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% from "_macros.html" import field, pager, delete_button %}
+{% block title %}Sản phẩm · DazzyCoffee Admin{% endblock %}
+{% block panel %}
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Quản lý sản phẩm</h2>
+      <p>{{ 'Đang sửa: ' ~ editing.name if editing else 'Tạo mới, chỉnh sửa hoặc xóa sản phẩm trong menu chính.' }}</p>
+    </div>
+    <a class="btn ghost" href="{{ url_for('admin.products') }}">Làm mới form</a>
+  </div>
+  <div class="panel-body">
+    <form class="form-grid" method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.name, required=true) }}
+      {{ field(form.price, min=0, step=1000) }}
+      {{ field(form.category_id) }}
+      {{ field(form.stock, min=0) }}
+      {{ field(form.image_url, placeholder="https://...") }}
+      <label class="field">
+        <span>Trạng thái</span>
+        <div class="field-switch">
+          <label class="field-switch-toggle">
+            {{ form.is_active(onchange="this.closest('.field-switch').querySelector('.field-switch-status').textContent = this.checked ? 'Đang bán' : 'Ẩn'") }}
+            <span class="field-switch-slider"></span>
+          </label>
+          <span class="field-switch-status">{{ 'Đang bán' if form.is_active.data else 'Ẩn' }}</span>
+        </div>
+      </label>
+      {{ field(form.description, full=True, rows=3) }}
+      <div class="field field-full">
+        <button class="btn primary" type="submit">{{ 'Cập nhật' if editing else 'Tạo mới' }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <div><h2>Danh sách sản phẩm</h2><p>Tìm theo tên/mô tả, lọc theo danh mục.</p></div>
+  </div>
+  <div class="panel-body">
+    <form class="toolbar" method="get">
+      <input type="search" name="q" value="{{ q }}" placeholder="Tìm sản phẩm…">
+      <select name="category">
+        <option value="">Tất cả danh mục</option>
+        {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if category == c.id|string }}>{{ c.name }}</option>{% endfor %}
+      </select>
+      <button class="btn primary small" type="submit">Tìm kiếm</button>
+      {% if q or category %}<a class="btn ghost small" href="{{ url_for('admin.products') }}">Xóa lọc</a>{% endif %}
+    </form>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>ID</th><th></th><th>Tên</th><th>Danh mục</th><th>Giá</th><th>Tồn</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+        {% for p in products %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{% if p.image_url %}<img class="thumb" src="{{ p.image_url }}" alt="">{% endif %}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category or '-' }}</td>
+            <td>{{ p.price|vnd }}</td>
+            <td>{{ p.stock }}</td>
+            <td>
+              {% if not p.is_active %}<span class="badge danger">Đã ẩn</span>
+              {% elif p.stock > 0 %}<span class="badge success">Còn hàng</span>
+              {% else %}<span class="badge warning">Hết hàng</span>{% endif %}
+            </td>
+            <td class="table-actions">
+              <a class="btn ghost small" href="{{ url_for('admin.products', edit=p.id, q=q or None, page=request.args.get('page')) }}">Sửa</a>
+              {{ delete_button(url_for('admin.product_delete', id=p.id), 'Bạn có chắc chắn muốn xóa sản phẩm này?') }}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8" class="muted">Không có sản phẩm phù hợp.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager(pagination, 'sản phẩm') }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "email/_layout.html" %}
+{% block body %}
+<p>Xin chào <strong>{{ user.full_name or user.username }}</strong>,</p>
+<p>Cảm ơn bạn đã đăng ký tài khoản DazzyCoffee. Nhấn nút bên dưới để xác nhận email:</p>
+<p style="text-align:center"><a href="{{ frontend_url }}/auth/confirm/{{ token }}" style="background:#D4AF37;color:#1a1a1a;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:bold">Xác nhận tài khoản</a></p>
+<p style="font-size:13px;color:#888">Link có hiệu lực trong 24 giờ.</p>
+{% endblock %}

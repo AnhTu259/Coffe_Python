@@ -1,0 +1,49 @@
+<header class="header" id="site-header">
+  <div class="header-container">
+    <a href="{{ url_for('main.index') }}" class="logo" style="cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 12px;">
+      <img src="{{ url_for('static', filename='imge/logocatnen.png') }}" alt="DazzyCoffee Logo" class="logo-image">
+      <span class="logo-text">DazzyCoffee</span>
+    </a>
+
+    <nav class="nav" id="main-nav">
+      <div class="nav-mobile-search">{% include "partials/searchbar.html" %}</div>
+      <a href="{{ url_for('main.index') }}#home" class="nav-link">Home</a>
+      <a href="{{ url_for('main.index') }}#about" class="nav-link">About</a>
+      <a href="{{ url_for('main.index') }}#menu" class="nav-link">Menu</a>
+      <a href="{{ url_for('main.products') }}" class="nav-link">Products</a>
+      <a href="{{ url_for('main.index') }}#review" class="nav-link">Review</a>
+      <a href="{{ url_for('main.index') }}#contact" class="nav-link">Contact</a>
+      <a href="{{ url_for('main.index') }}#blogs" class="nav-link">Blogs</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="desktop-search">{% include "partials/searchbar.html" %}</div>
+      <button class="cart-button" type="button" id="cart-toggle" title="Shopping Cart">
+        <i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i>
+        {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+      </button>
+      {% if current_user.is_authenticated %}
+        <div class="header-avatar" id="profile-wrap">
+          <button class="avatar-button" type="button" id="profile-toggle" aria-label="Hồ sơ cá nhân">
+            <img src="{{ url_for('static', filename='imge/avatar.png') }}" alt="avatar" class="avatar-img">
+          </button>
+          <div class="profile-menu" id="profile-menu" hidden>
+            <div class="profile-menu-header">{{ current_user.full_name or current_user.username }}</div>
+            <a class="profile-menu-item" href="{{ url_for('main.profile') }}"><i class="fas fa-user"></i> Hồ sơ cá nhân</a>
+            <a class="profile-menu-item" href="{{ url_for('main.my_orders') }}"><i class="fas fa-receipt"></i> Đơn hàng của tôi</a>
+            <a class="profile-menu-item danger" href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+          </div>
+        </div>
+      {% else %}
+        <div class="auth-buttons">
+          <a href="{{ url_for('auth.login') }}" class="auth-link">Đăng nhập</a>
+          <a href="{{ url_for('auth.register') }}" class="auth-link">Đăng ký</a>
+        </div>
+      {% endif %}
+      <button class="mobile-menu-toggle" type="button" id="mobile-toggle" aria-label="Toggle menu">
+        <span class="hamburger" id="hamburger"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu-overlay" id="mobile-overlay" style="display:none; opacity: 1; pointer-events: all;"></div>
+</header>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · DazzyCoffee Admin{% endblock %}
+{% block body %}
+<div class="auth-screen">
+  <div class="auth-card" style="text-align:center">
+    <p class="auth-kicker">DazzyCoffee Admin</p>
+    <h2 style="font-size:3rem;margin:0">{{ code }}</h2>
+    <p>{{ message }}</p>
+    {% if hint %}<p class="muted">{{ hint }}</p>{% endif %}
+    <a class="btn primary" href="{{ request.url if code == 503 else url_for('admin.products') }}">{{ 'Thử lại' if code == 503 else 'Về trang quản trị' }}</a>
+  </div>
+</div>
+{% endblock %}

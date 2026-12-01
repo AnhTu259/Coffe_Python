@@ -1,0 +1,18 @@
+{% extends "email/_layout.html" %}
+{% block body %}
+<p>Xin chào <strong>{{ order.customer_name }}</strong>,</p>
+<p>Cảm ơn bạn đã đặt hàng! Đơn hàng <strong>#{{ order.code }}</strong> đã được ghi nhận.</p>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+  <tr style="background:#f3f3f3"><th style="text-align:left;padding:6px">Sản phẩm</th><th style="padding:6px">SL</th><th style="text-align:right;padding:6px">Thành tiền</th></tr>
+  {% for item in order.items %}
+  <tr><td style="padding:6px;border-bottom:1px solid #eee">{{ item.product_name }}</td><td style="text-align:center;border-bottom:1px solid #eee">{{ item.quantity }}</td><td style="text-align:right;padding:6px;border-bottom:1px solid #eee">{{ item.subtotal|vnd }}</td></tr>
+  {% endfor %}
+  <tr><td colspan="2" style="text-align:right;padding:6px"><strong>Tổng cộng</strong></td><td style="text-align:right;padding:6px;color:#b8860b"><strong>{{ order.total|vnd }}</strong></td></tr>
+</table>
+<p><strong>Giao tới:</strong> {{ order.address }} · {{ order.phone }}<br>
+<strong>Thanh toán:</strong> {{ order.payment_label }}</p>
+{% if order.payment_method == 'bank' %}
+<p>Vui lòng chuyển khoản <strong>{{ order.total|vnd }}</strong> với nội dung <strong>{{ order.code }}</strong>. Mã QR có trong trang chi tiết đơn hàng.</p>
+{% endif %}
+<p style="text-align:center"><a href="{{ frontend_url }}/orders/{{ order.code }}" style="background:#D4AF37;color:#1a1a1a;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:bold">Xem đơn hàng</a></p>
+{% endblock %}

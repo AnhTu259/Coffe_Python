@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import product_card, pagination_widget %}
+{% block title %}Sản phẩm · DazzyCoffee{% endblock %}
+{% block content %}
+<div class="coffee-beans-page">
+  <section class="coffee-beans-hero">
+    <div class="coffee-beans-hero-content">
+      <h1 class="coffee-beans-title">SẢN PHẨM</h1>
+      <p class="coffee-beans-subtitle">Khám phá các sản phẩm nổi bật của chúng tôi</p>
+    </div>
+  </section>
+  <section class="coffee-beans-content">
+    <div class="coffee-beans-container">
+      <div class="coffee-beans-products">
+        <h2 class="section-title">TẤT CẢ SẢN PHẨM</h2>
+        <div class="type-filters">
+          {% for t in coffee_types %}
+            <a class="type-filter-btn {{ 'active' if bean_type == t }}" href="{{ url_for('main.products', type=t, q=q or None) }}" style="text-decoration:none">{{ t }}</a>
+          {% endfor %}
+          <a class="type-filter-btn {{ 'active' if not bean_type }}" href="{{ url_for('main.products', q=q or None) }}" style="text-decoration:none">All</a>
+        </div>
+        {% if q %}<div class="search-results-info">Tìm thấy {{ pagination.total }} sản phẩm cho "{{ q }}"</div>{% endif %}
+        {% if products %}
+          <div class="product-list"><div class="products-grid">{% for p in products %}{{ product_card(p) }}{% endfor %}</div></div>
+          {{ pagination_widget(pagination) }}
+        {% else %}
+          <div class="empty-state"><p>📦 Không tìm thấy sản phẩm phù hợp.</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

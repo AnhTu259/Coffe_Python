@@ -1,0 +1,7 @@
+Xin chào {{ order.customer_name }},
+
+Đơn hàng #{{ order.code }} đã chuyển sang trạng thái: {{ order.status_label }}
+
+Xem đơn hàng: {{ frontend_url }}/orders/{{ order.code }}
+
+DazzyCoffee

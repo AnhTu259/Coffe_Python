@@ -1,0 +1,7 @@
+{% extends "email/_layout.html" %}
+{% block body %}
+<p>Xin chào <strong>{{ order.customer_name }}</strong>,</p>
+<p>Đơn hàng <strong>#{{ order.code }}</strong> của bạn đã được cập nhật trạng thái:</p>
+<p style="text-align:center;font-size:20px;color:#b8860b"><strong>{{ order.status_label }}</strong></p>
+<p style="text-align:center"><a href="{{ frontend_url }}/orders/{{ order.code }}" style="background:#D4AF37;color:#1a1a1a;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:bold">Xem đơn hàng</a></p>
+{% endblock %}

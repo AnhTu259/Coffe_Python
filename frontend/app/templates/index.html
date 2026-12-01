@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import product_slider %}
+{% block content %}
+{# ===== Hero ===== #}
+<section class="hero-section" id="home">
+  <div class="hero-container">
+    <div class="hero-left">
+      <h1 class="hero-title">DazzyCoffee</h1>
+      <p class="hero-subtitle">Nơi mỗi tách cà phê là một câu chuyện.</p>
+      <a class="hero-button" href="#menu" style="display:inline-block;text-decoration:none">Khám phá ngay</a>
+    </div>
+    <div class="hero-right"><div class="hero-blob" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+{# ===== About ===== #}
+<section class="about" id="about">
+  <div class="about-container">
+    <p class="about-kicker">Signature Roastery • Since 2004</p>
+    <h2 class="section-title">Về chúng tôi</h2>
+    <div class="about-content">
+      <div class="about-image">
+        <div class="about-image-frame">
+          <img src="{{ url_for('static', filename='imge/Logo.jpg') }}" alt="Không gian rang xay">
+          <span class="about-image-glow" aria-hidden="true"></span>
+        </div>
+        <div class="about-scroll-cue"><span>Trải nghiệm 3D</span></div>
+      </div>
+      <div class="about-text">
+        <div class="about-text-box">
+          <h3 class="about-heading">Hơn 20 năm tinh chỉnh hương vị đa chiều</h3>
+          <p class="about-description">Chúng tôi rang xay từng mẻ hạt bằng kỹ thuật profile 3 lớp nhiệt, giúp mở khóa toàn bộ tầng hương caramel, cacao và hoa quả chín. Tất cả được hoàn thiện trong phòng lab kính để bạn chiêm ngưỡng hành trình của mỗi hạt.</p>
+          <p class="about-description">Đội ngũ roaster và barista của chúng tôi liên tục thử nghiệm với thiết bị cảm biến chiều sâu, đảm bảo từng ly cà phê luôn đồng nhất và sống động dù bạn thưởng thức tại quán hay take-away.</p>
+          <div class="about-highlights">
+            <div class="about-highlight"><span class="about-highlight-value">5K+</span><span class="about-highlight-label">ly phục vụ mỗi ngày</span></div>
+            <div class="about-highlight"><span class="about-highlight-value">12</span><span class="about-highlight-label">phòng lab trải nghiệm</span></div>
+            <div class="about-highlight"><span class="about-highlight-value">3D</span><span class="about-highlight-label">tour rang xay trực tiếp</span></div>
+          </div>
+          <a class="about-button" href="{{ url_for('main.products') }}" style="display:inline-block;text-decoration:none">Tìm hiểu thêm</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== Menu ===== #}
+<section id="menu" class="menu-section">
+  <div class="menu-container">
+    <h2 class="section-title">OUR MENU</h2>
+    <div class="category-filters">
+      <a class="category-filter-btn {{ 'active' if not selected_category }}" href="{{ url_for('main.index') }}#menu" style="text-decoration:none">All</a>
+      {% for cat in MENU_CATEGORIES %}
+        <a class="category-filter-btn {{ 'active' if selected_category == cat }}" href="{{ url_for('main.index', category=cat) }}#menu" style="text-decoration:none">{{ cat }}</a>
+      {% endfor %}
+    </div>
+    {% if products %}
+      {{ product_slider(products) }}
+    {% else %}
+      <div class="empty-state"><p>📦 Chưa có sản phẩm trong danh mục này.</p></div>
+    {% endif %}
+    <div style="display: flex; justify-content: center; margin-top: 16px;">
+      <a class="category-filter-btn" href="{{ url_for('main.products') }}" style="text-decoration:none">Xem thêm</a>
+    </div>
+  </div>
+</section>
+
+{# ===== Review ===== #}
+{% set reviews = [
+  {'text': 'Cà phê ở đây giàu tầng hương và có chiều sâu rất khác biệt. Trải nghiệm 3D tour rang xay khiến tôi hiểu rõ hơn về gu của mình.', 'name': 'Linh Nguyễn', 'role': 'Coffee Blogger', 'rating': 5},
+  {'text': 'Không gian kính, ánh sáng vàng và mùi hương cà phê lan tỏa tạo cảm giác như đang ở trong một phòng lab tương lai.', 'name': 'David Phạm', 'role': 'Creative Director', 'rating': 5},
+  {'text': 'Đội ngũ barista giải thích rất kỹ về profile hạt, còn ly cà phê thì cân bằng hoàn hảo giữa caramel và vị chua sáng.', 'name': 'An Trần', 'role': 'Specialty Enthusiast', 'rating': 4},
+] %}
+<section class="review" id="review">
+  <div class="review-container">
+    <p class="section-kicker">Community Feedback</p>
+    <h2 class="section-title">Đánh giá từ những người yêu cà phê</h2>
+    <div class="review-grid">
+      {% for r in reviews %}
+      <article class="review-card">
+        <div class="review-glow" aria-hidden="true"></div>
+        <div class="review-quote">“</div>
+        <p class="review-text">{{ r.text }}</p>
+        <div class="review-meta">
+          <div class="review-avatar">{{ (r.name.split()|map('first')|join(''))[:2]|upper }}</div>
+          <div>
+            <h3 class="review-name">{{ r.name }}</h3>
+            <p class="review-role">{{ r.role }}</p>
+          </div>
+          <div class="review-rating" aria-label="{{ r.rating }} trên 5">
+            {% for _ in range(r.rating) %}<i class="fas fa-star" aria-hidden="true"></i>{% endfor %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ===== Contact (form Flask-WTF, gửi email qua backend) ===== #}
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+    <h2 class="section-title">Liên hệ chúng tôi</h2>
+    <div class="contact-content">
+      <div class="contact-map">
+        <iframe title="Van Lang University Location"
+          src="https://maps.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20V%C4%83n%20Lang%20-%20C%C6%A1%20s%E1%BB%9F%203&t=&z=17&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="contact-details">
+          <h3>Đại học Văn Lang - Cơ sở 3</h3>
+          <p>80/68 Dương Quảng Hàm, Phường 5, Gò Vấp, TP. Hồ Chí Minh</p>
+          <p><strong>Hotline:</strong> 000 000 000</p>
+          <p><strong>Email:</strong> DazzyCoffee@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-form-container">
+        <h3 class="contact-form-title">Gửi tin nhắn cho chúng tôi</h3>
+        <form class="contact-form" method="post" action="{{ url_for('main.contact') }}" novalidate>
+          {{ contact_form.hidden_tag() }}
+          {% for field, icon in [(contact_form.name, 'fa-user'), (contact_form.email, 'fa-envelope'), (contact_form.phone, 'fa-phone'), (contact_form.message, 'fa-comment-dots')] %}
+          <div class="form-group">
+            <i class="fas {{ icon }} input-icon"></i>
+            {{ field(placeholder=field.label.text) }}
+          </div>
+          {% for e in field.errors %}<span class="field-error">{{ e }}</span>{% endfor %}
+          {% endfor %}
+          <button type="submit" class="contact-submit-btn">Gửi ngay</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== Blogs ===== #}
+{% set posts = [
+  {'title': 'Cách pha cà phê ngon tại nhà', 'date': '21 tháng 5, 2024', 'description': 'Khám phá những bí quyết để pha một tách cà phê hoàn hảo ngay tại căn bếp của bạn. Từ việc chọn hạt đến kỹ thuật pha chế, chúng tôi sẽ hướng dẫn bạn từng bước.'},
+  {'title': 'Lịch sử thú vị của cà phê', 'date': '15 tháng 4, 2024', 'description': 'Hành trình của cà phê từ những ngọn núi Ethiopia đến ly của bạn ngày nay. Một câu chuyện đầy mê hoặc về thức uống được yêu thích nhất thế giới.'},
+  {'title': 'Lợi ích sức khỏe của cà phê', 'date': '01 tháng 3, 2024', 'description': 'Ngoài hương vị tuyệt vời, cà phê còn mang lại nhiều lợi ích cho sức khỏe. Tìm hiểu cách cà phê có thể cải thiện tâm trạng và tăng cường năng lượng của bạn.'},
+] %}
+<section class="blogs-section" id="blogs">
+  <div class="blogs-container">
+    <h2 class="section-title">Bài viết mới nhất</h2>
+    <div class="blogs-grid">
+      {% for post in posts %}
+      <div class="blog-card">
+        <div class="blog-image-container"><img src="{{ url_for('static', filename='imge/Logo.jpg') }}" alt="{{ post.title }}" class="blog-image"></div>
+        <div class="blog-content">
+          <h3 class="blog-title">{{ post.title }}</h3>
+          <p class="blog-meta">{{ post.date }}</p>
+          <p class="blog-description">{{ post.description }}</p>
+          <button class="blog-read-more-btn" type="button">Đọc thêm</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% if scroll_to %}<script>window.addEventListener('load', function () { document.getElementById('{{ scroll_to }}').scrollIntoView(); });</script>{% endif %}
+{% endblock %}

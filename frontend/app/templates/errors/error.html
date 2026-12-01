@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · DazzyCoffee{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="checkout-page">
+  <div class="checkout-empty">
+    <h2 style="font-size:4em;color:#D4AF37">{{ code }}</h2>
+    <p>{{ message }}</p>
+    {% if hint %}<p style="color:#888">{{ hint }}</p>{% endif %}
+    <a href="{{ request.url if code == 503 else url_for('main.index') }}" class="back-to-shop-btn" style="display:inline-block;text-decoration:none">{{ 'Thử lại' if code == 503 else '← Về trang chủ' }}</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DazzyCoffee{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='imge/logocatnen.png') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  {% for css in ['01_index', '02_App', '03_Header', '04_SearchBar', '05_Hero', '06_About', '07_ProductList',
+                 '08_ProductCard', '09_Review', '10_Contact', '11_Blogs', '12_Footer', '13_Cart', '14_Loader',
+                 '15_CoffeeBeans', '16_Checkout', '17_OrderSuccess', '18_AuthForm', '19_Profile', '20_flask'] %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ css ~ '.css') }}">
+  {% endfor %}
+</head>
+<body>
+<div class="App">
+  {% include "partials/loader.html" %}
+  {% include "partials/header.html" %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-stack">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}"><span>{{ message }}</span><button type="button" onclick="this.parentElement.remove()">✕</button></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  {% block footer %}{% include "partials/footer.html" %}{% endblock %}
+  {% include "partials/cart.html" %}
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

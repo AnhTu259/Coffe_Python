@@ -1,0 +1,6 @@
+{% extends "email/_layout.html" %}
+{% block body %}
+<p><strong>Tin nhắn mới từ form Liên hệ</strong></p>
+<p>Tên: {{ data.name }}<br>Email: {{ data.email }}<br>Số điện thoại: {{ data.phone }}</p>
+<p style="background:#f7f7f7;padding:12px;border-radius:6px">{{ data.message }}</p>
+{% endblock %}
