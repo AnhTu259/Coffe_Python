@@ -1,4 +1,4 @@
-# Render Blueprint – 3 dịch vụ Flask (tên mới, không đụng tới bản React đang chạy)
+# Render Blueprint – 3 dịch vụ Flask: backend API, web khách hàng, trang quản trị
 services:
   # ---------- BACKEND REST API (Flask + SQLAlchemy + Mail) ----------
   - type: web
@@ -42,10 +42,7 @@ services:
       - key: API_KEY
         value: dazzy-frontend-key
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: dazzycoffee-flask-api
-          property: host
+        value: https://dazzycoffee-flask-api.onrender.com
 
   # ---------- TRANG QUẢN TRỊ (Flask + Jinja2 + Flask-WTF) ----------
   - type: web
@@ -65,7 +62,4 @@ services:
       - key: API_KEY
         value: dazzy-admin-key
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: dazzycoffee-flask-api
-          property: host
+        value: https://dazzycoffee-flask-api.onrender.com
