@@ -89,3 +89,23 @@ form.search-inline { margin: 0; }
   .auth-buttons { gap: 10px; display: flex; }
 }
 html, body { overflow-x: hidden; }
+
+/* Trang thanh toán: cho phép bấm chọn phương thức thanh toán
+   (luật .form-group label của form đăng nhập đặt pointer-events: none) */
+.checkout-form .payment-option {
+  pointer-events: auto;
+  position: static;
+  color: #fff;
+  font-size: 15px;
+}
+.checkout-form .payment-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  accent-color: #D4AF37;
+  flex-shrink: 0;
+}
+.checkout-form .payment-option:has(input:checked) {
+  border-color: #D4AF37;
+  background: rgba(212, 175, 55, 0.08);
+}
